@@ -1,59 +1,322 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# PayPulse
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A comprehensive uptime monitoring and incident management platform built with Laravel 12. Monitor your websites, APIs, and services with real-time alerts, beautiful status pages, and detailed analytics.
 
-## About Laravel
+## Features
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+### Core Monitoring
+- **Multi-Protocol Monitoring** - HTTP/HTTPS, TCP/UDP ports, DNS records, SSL certificates, and ping checks
+- **Flexible Check Intervals** - Configure monitoring intervals from 1 minute to 24 hours
+- **Response Assertions** - Validate response status codes, body content, headers, and response times
+- **SSL Certificate Monitoring** - Track certificate expiration with configurable warning thresholds
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+### Alerting & Notifications
+- **Multiple Alert Channels** - Email, Slack, Discord, Microsoft Teams, Telegram, PagerDuty, and webhooks
+- **Alert Policies** - Create custom escalation policies with configurable thresholds
+- **Smart Alerting** - Avoid alert fatigue with confirmation checks before triggering incidents
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### Incident Management
+- **Automatic Incident Creation** - Incidents are created automatically when monitors fail
+- **Incident Timeline** - Track all updates and status changes throughout an incident's lifecycle
+- **Manual Incidents** - Create manual incidents for maintenance or planned outages
 
-## Learning Laravel
+### Status Pages
+- **Public Status Pages** - Beautiful, customizable public-facing status pages
+- **Custom Domains** - Use your own domain for status pages
+- **Component Groups** - Organize monitors into logical groups
+- **Subscriber Notifications** - Allow users to subscribe for incident updates
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+### Analytics & Reporting
+- **Uptime Statistics** - Track uptime percentage over various time periods
+- **Response Time Metrics** - Monitor performance trends with detailed charts
+- **Scheduled Reports** - Automated daily, weekly, or monthly reports via email
+- **Export Capabilities** - Export data for further analysis
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### Administration
+- **Multi-Tenant Architecture** - Organizations with team member management
+- **Role-Based Access** - Admin and member roles with appropriate permissions
+- **Subscription Plans** - Built-in billing and plan management
+- **Audit Logging** - Track all system changes for compliance
 
-## Laravel Sponsors
+## Tech Stack
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+- **Framework**: Laravel 12
+- **Frontend**: Livewire 3, Alpine.js, Tailwind CSS 4
+- **Database**: MySQL/PostgreSQL/SQLite
+- **Queue**: Laravel Horizon with Redis
+- **Search**: Laravel Scout with Meilisearch
+- **Real-time**: Laravel Echo with Pusher/Soketi
 
-### Premium Partners
+## Requirements
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+- PHP 8.2+
+- Composer
+- Node.js 18+ & NPM
+- MySQL 8.0+ / PostgreSQL 14+ / SQLite
+- Redis (recommended for queues and caching)
+- Meilisearch (optional, for search functionality)
+
+## Installation
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/yourusername/paypulse.git
+cd paypulse
+```
+
+### 2. Quick Setup
+
+Run the setup script which handles everything automatically:
+
+```bash
+composer setup
+```
+
+This command will:
+- Install PHP dependencies
+- Create `.env` file from example
+- Generate application key
+- Run database migrations
+- Install NPM dependencies
+- Build frontend assets
+
+### 3. Manual Setup (Alternative)
+
+If you prefer manual installation:
+
+```bash
+# Install PHP dependencies
+composer install
+
+# Copy environment file
+cp .env.example .env
+
+# Generate application key
+php artisan key:generate
+
+# Configure your database in .env, then run migrations
+php artisan migrate
+
+# Install and build frontend assets
+npm install
+npm run build
+```
+
+### 4. Configure Environment
+
+Edit your `.env` file with appropriate values:
+
+```env
+APP_NAME=PayPulse
+APP_URL=http://localhost
+
+# Database
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=paypulse
+DB_USERNAME=root
+DB_PASSWORD=
+
+# Queue (recommended: redis)
+QUEUE_CONNECTION=redis
+REDIS_HOST=127.0.0.1
+
+# Mail Configuration
+MAIL_MAILER=smtp
+MAIL_HOST=smtp.example.com
+MAIL_PORT=587
+MAIL_USERNAME=your-username
+MAIL_PASSWORD=your-password
+MAIL_FROM_ADDRESS=alerts@yourdomain.com
+
+# Optional: Real-time Updates
+BROADCAST_CONNECTION=pusher
+PUSHER_APP_ID=your-app-id
+PUSHER_APP_KEY=your-app-key
+PUSHER_APP_SECRET=your-app-secret
+```
+
+### 5. Create Admin User
+
+```bash
+php artisan tinker
+```
+
+```php
+$org = \App\Models\Organization::create(['name' => 'Your Company']);
+\App\Models\User::create([
+    'name' => 'Admin',
+    'email' => 'admin@example.com',
+    'password' => bcrypt('password'),
+    'organization_id' => $org->id,
+    'role' => 'admin',
+    'email_verified_at' => now(),
+]);
+```
+
+## Running the Application
+
+### Development
+
+Start all services concurrently with a single command:
+
+```bash
+composer dev
+```
+
+This starts:
+- Laravel development server
+- Queue worker
+- Log viewer (Pail)
+- Vite dev server
+
+Access the application at `http://localhost:8000`
+
+### Production
+
+```bash
+# Build assets for production
+npm run build
+
+# Optimize Laravel
+php artisan optimize
+
+# Start queue workers (use Supervisor or Horizon)
+php artisan horizon
+```
+
+## Scheduled Tasks
+
+PayPulse uses Laravel's scheduler for automated tasks. Add this cron entry to your server:
+
+```bash
+* * * * * cd /path-to-paypulse && php artisan schedule:run >> /dev/null 2>&1
+```
+
+### Scheduled Commands
+
+| Command | Schedule | Description |
+|---------|----------|-------------|
+| `monitors:check` | Every minute | Runs all due monitor checks |
+| `stats:aggregate` | Daily at 00:15 | Aggregates daily statistics |
+| `data:purge` | Weekly (Sunday 3 AM) | Purges old monitoring data |
+| `horizon:snapshot` | Every 5 minutes | Captures Horizon metrics |
+| `queue:retry all` | Daily at 04:00 | Retries failed jobs |
+| `queue:prune-failed` | Daily | Removes old failed jobs |
+| `reports:send` | Every minute | Sends scheduled reports |
+
+## API Documentation
+
+PayPulse provides a RESTful API for programmatic access. Full documentation is available at `/docs/api` when logged in.
+
+### Authentication
+
+All API requests require a Bearer token:
+
+```bash
+curl -H "Authorization: Bearer YOUR_API_TOKEN" \
+     https://your-domain.com/api/v1/monitors
+```
+
+### Key Endpoints
+
+- `GET /api/v1/monitors` - List all monitors
+- `POST /api/v1/monitors` - Create a new monitor
+- `GET /api/v1/monitors/{id}` - Get monitor details
+- `PUT /api/v1/monitors/{id}` - Update a monitor
+- `DELETE /api/v1/monitors/{id}` - Delete a monitor
+- `GET /api/v1/incidents` - List incidents
+- `GET /api/v1/status` - Get current system status
+
+## Project Structure
+
+```
+paypulse/
+├── app/
+│   ├── Console/Commands/     # Artisan commands
+│   ├── Http/Controllers/     # HTTP controllers
+│   ├── Jobs/                 # Queue jobs
+│   ├── Livewire/            # Livewire components
+│   ├── Models/              # Eloquent models
+│   ├── Notifications/       # Notification classes
+│   └── Services/            # Business logic services
+├── config/                  # Configuration files
+├── database/
+│   ├── migrations/          # Database migrations
+│   └── seeders/            # Database seeders
+├── resources/
+│   ├── css/                # Stylesheets
+│   ├── js/                 # JavaScript files
+│   └── views/              # Blade templates
+├── routes/
+│   ├── api.php             # API routes
+│   ├── console.php         # Scheduled tasks
+│   └── web.php             # Web routes
+└── tests/                  # Test files
+```
+
+## Key Models
+
+| Model | Description |
+|-------|-------------|
+| `Organization` | Multi-tenant organization |
+| `User` | User accounts |
+| `Monitor` | Uptime monitors |
+| `MonitorCheck` | Individual check results |
+| `Incident` | Incident records |
+| `AlertChannel` | Notification channels |
+| `AlertPolicy` | Escalation policies |
+| `StatusPage` | Public status pages |
+| `ScheduledReport` | Automated reports |
+
+## Testing
+
+```bash
+# Run all tests
+composer test
+
+# Or directly with artisan
+php artisan test
+
+# Run with coverage
+php artisan test --coverage
+```
+
+## Queue Workers
+
+For production, use Laravel Horizon with Redis:
+
+```bash
+php artisan horizon
+```
+
+Or use Supervisor to manage queue workers:
+
+```ini
+[program:paypulse-worker]
+process_name=%(program_name)s_%(process_num)02d
+command=php /path-to-paypulse/artisan queue:work --queue=alerts,monitors,default --sleep=3 --tries=3
+autostart=true
+autorestart=true
+numprocs=4
+redirect_stderr=true
+stdout_logfile=/path-to-paypulse/storage/logs/worker.log
+```
 
 ## Contributing
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'Add amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
 
-## Code of Conduct
+## Security
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+If you discover a security vulnerability, please send an email to security@yourdomain.com. All security vulnerabilities will be promptly addressed.
 
 ## License
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
